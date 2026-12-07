@@ -39,8 +39,11 @@ label {
   text-align: center;
 }
 
-#modal-container {
-  display: none;
+#show-modal-dialog {
+display: flex;
+justify-content: center;
+gap: 15px;
+margin-top: 20px;  
 }
 
 #modal-container.is-visible {
@@ -65,13 +68,13 @@ label {
   background-color: white;
 }
 
-.modal {
+/* .modal {
   background-color: white;
   text-align: center;
   border: 5px solid yellow;
   margin: 20%;
   text-decoration: underline;
-}
+} */
 
 @media (max-width: 400px) {
   .pokemon-list {
