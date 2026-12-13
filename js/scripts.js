@@ -24,7 +24,7 @@ let pokemonRepository = (function () {
       ModalValidation.showModal(
         pokemon.name.charAt(0).toUpperCase() + pokemon.name.slice(1),
         "Height: " + pokemon.height + "m",
-        pokemon.imageUrl
+        pokemon.imageUrl,
       );
     });
   }
@@ -34,12 +34,11 @@ let pokemonRepository = (function () {
     let ulpokelist = document.querySelector("ul");
 
     //Assign Bootstrap list-group class to ul
-    ulpokelist.classList.add("list-group"); 
+    ulpokelist.classList.add("list-group");
 
     let listItem = document.createElement("li");
     // Add Bootstrap list-group-item class to li
     listItem.classList.add("list-group-item-action");
-
 
     let button = document.createElement("button");
 
@@ -145,7 +144,7 @@ let formValidation = (function () {
   }
 
   function validateEmail() {
-    let value = emailInput.value; 
+    let value = emailInput.value;
 
     if (!value) {
       showErrorMessage(emailInput, "Email is a required field.");
@@ -177,7 +176,7 @@ let formValidation = (function () {
     if (value.length < 8) {
       showErrorMessage(
         passwordInput,
-        "The password needs to be at least 8 characters long."
+        "The password needs to be at least 8 characters long.",
       );
       return false;
     }
@@ -201,21 +200,19 @@ let formValidation = (function () {
 
   emailInput.addEventListener("input", validateEmail);
   passwordInput.addEventListener("input", validatePassword);
-
-  // THE RETURN STATEMENT HERE
 })();
 
 // ===============================
-// Form Validation Module (IIFE)
+// Modal Validation Module (IIFE)
 // ===============================
-  let ModalValidation = (function () {
+let ModalValidation = (function () {
   // Show a modal with title, text, and optional image
   function showModal(title, text, imageUrl) {
     let modalContainer = document.querySelector("#modal-container");
     modalContainer.innerText = "";
 
     let modal = document.createElement("div");
-    modal.classList.add("modal");
+    modal.classList.add("pokemon-modal");
 
     let closeButtonElement = document.createElement("button");
     closeButtonElement.classList.add("modal-close");
@@ -276,7 +273,7 @@ let formValidation = (function () {
     showModal(title, text);
 
     let modalContainer = document.querySelector("#modal-container");
-    let modal = document.querySelector(".modal");
+    let modal = document.querySelector(".pokemon-modal");
 
     let confirmButton = document.createElement("button");
     confirmButton.classList.add("modal-confirm");
@@ -296,7 +293,6 @@ let formValidation = (function () {
       cancelButton.addEventListener("click", hideModal);
       confirmButton.addEventListener("click", () => {
         dialogPromiseReject = null;
-
         hideModal();
         resolve();
       });
@@ -312,7 +308,7 @@ let formValidation = (function () {
       },
       () => {
         alert("not confirmed");
-      }
+      },
     );
   });
 
@@ -331,3 +327,10 @@ let formValidation = (function () {
     showDialog: showDialog,
   };
 })();
+("keydown",
+  (e) => {
+    let modalContainer = document.querySelector("#modal-container");
+    if (e.key === "Escape" && modalContainer.classList.contains("is-visible")) {
+      hideModal();
+    }
+  });
